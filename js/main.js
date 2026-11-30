@@ -203,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (err) {}
 
       // Enviar notificación inmediata a Web3Forms hacia el correo de Estudio ROER
-      const accessKeyInput = document.querySelector('#contactForm input[name="access_key"]');
+      const accessKeyInput = document.querySelector('#giftLeadForm input[name="access_key"]') || document.querySelector('#contactForm input[name="access_key"]');
       const accessKey = accessKeyInput ? accessKeyInput.value : '';
 
       if (accessKey) {
@@ -465,7 +465,29 @@ document.addEventListener('DOMContentLoaded', () => {
     if (calcPlanos) {
       calcPlanos.addEventListener('change', updateEstimate);
     }
-    
+
+    // Permitir preselección desde enlaces (ej: tarifas.html?tipo=ampliacion#simulador)
+    const simParams = new URLSearchParams(window.location.search);
+    const presetTipo = simParams.get('tipo');
+    if (presetTipo && Array.from(calcTipo.options).some(opt => opt.value === presetTipo)) {
+      calcTipo.value = presetTipo;
+    }
+    const presetComuna = simParams.get('comuna');
+    if (presetComuna && Array.from(calcComuna.options).some(opt => opt.value === presetComuna)) {
+      calcComuna.value = presetComuna;
+    }
+
+    // Botones de tarjetas de tarifas en la misma página que seleccionan tipo en simulador
+    document.querySelectorAll('[data-select-tipo]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-select-tipo');
+        if (val && Array.from(calcTipo.options).some(opt => opt.value === val)) {
+          calcTipo.value = val;
+          updateEstimate();
+        }
+      });
+    });
+
     updateEstimate();
   }
 
@@ -523,9 +545,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateVirtualOfficeUI() {
-    if (!voCard || !voActions) return;
-
     const isOpen = isVirtualOfficeOpen();
+
+    if (navOfficeDot) navOfficeDot.classList.toggle('open', isOpen);
+    if (navOfficeText) navOfficeText.textContent = isOpen ? 'Oficina Virtual (En Vivo 🟢)' : 'Oficina Virtual';
+
+    if (!voCard || !voActions) return;
 
     if (isOpen) {
       // Estado: EN VIVO

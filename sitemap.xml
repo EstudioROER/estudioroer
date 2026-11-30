@@ -3,81 +3,156 @@
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+  <!-- Páginas principales -->
   <url>
     <loc>https://www.estudioroer.com/</loc>
-    <lastmod>2026-08-31</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.estudioroer.com/legal.html</loc>
-    <lastmod>2026-10-11</lastmod>
+    <loc>https://www.estudioroer.com/servicios.html</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.estudioroer.com/regularizacion-san-bernardo.html</loc>
-    <lastmod>2026-10-22</lastmod>
+    <loc>https://www.estudioroer.com/tarifas.html</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.estudioroer.com/nosotros.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.estudioroer.com/blog.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.estudioroer.com/contacto.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.estudioroer.com/regularizacion-el-bosque.html</loc>
-    <lastmod>2026-10-24</lastmod>
+    <loc>https://www.estudioroer.com/legal.html</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+
+  <!-- Artículos de Actualidad del Blog -->
+  <url>
+    <loc>https://www.estudioroer.com/ley-del-mono-2-actualizacion-senado-2026.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.estudioroer.com/reavaluo-sii-2027-contribuciones-regularizacion.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.estudioroer.com/decreto-68-oguc-guetos-verticales-chile.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.estudioroer.com/regularizacion-maipu.html</loc>
-    <lastmod>2026-10-22</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://www.estudioroer.com/obras-urbanas-plusvalia-regularizacion-2026.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.estudioroer.com/regularizacion-puente-alto.html</loc>
-    <lastmod>2026-10-22</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://www.estudioroer.com/plan-42k-viviendas-industrializadas-permisos-dom.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.estudioroer.com/regularizacion-la-florida.html</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://www.estudioroer.com/arquitectura-chilena-2026-smiljan-radic-bienal.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
-  <url>
-    <loc>https://www.estudioroer.com/regularizacion-valparaiso.html</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
+
+  <!-- Guías Permanentes DOM -->
   <url>
     <loc>https://www.estudioroer.com/ley-del-mono-20898.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://www.estudioroer.com/recepcion-final-credito-hipotecario.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://www.estudioroer.com/regularizar-cesion-de-derechos.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://www.estudioroer.com/multas-citacion-dom-demolicion.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
+
+  <!-- Cobertura Comunal -->
+  <url>
+    <loc>https://www.estudioroer.com/regularizacion-san-bernardo.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.estudioroer.com/regularizacion-el-bosque.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.estudioroer.com/regularizacion-maipu.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.estudioroer.com/regularizacion-puente-alto.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.estudioroer.com/regularizacion-la-florida.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.estudioroer.com/regularizacion-valparaiso.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Guías Interactivas -->
   <url>
     <loc>https://www.estudioroer.com/assets/docs/guia-regularizacion-roer.html</loc>
-    <lastmod>2026-08-31</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
