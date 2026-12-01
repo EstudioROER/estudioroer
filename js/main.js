@@ -1,5 +1,65 @@
-// ESTUDIO ROER - INTERACTIVE SCRIPTS, GIFT MODAL & SIMULATOR
+// ESTUDIO ROER - INTERACTIVE SCRIPTS, GIFT MODAL, FUNNEL TRACKING & SIMULATOR
 document.addEventListener('DOMContentLoaded', () => {
+  // ==========================================================================
+  // MEDICIÓN OPCIONAL DEL EMBUDO (META PIXEL & GA4 desde js/tracking-config.js)
+  // ==========================================================================
+  const trackingCfg = window.ROER_TRACKING || {};
+  const metaPixelId = (trackingCfg.META_PIXEL_ID || '').trim();
+  const ga4Id = (trackingCfg.GA4_ID || '').trim();
+
+  if (metaPixelId && !window.fbq) {
+    (function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+      n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', metaPixelId);
+    window.fbq('track', 'PageView');
+  }
+
+  if (ga4Id && !window.gtag) {
+    const gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`;
+    document.head.appendChild(gaScript);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', ga4Id);
+  }
+
+  function trackRoerEvent(metaEvent, gaEvent, params) {
+    const payload = Object.assign({ page_path: window.location.pathname }, params || {});
+    try {
+      if (typeof window.fbq === 'function' && metaEvent) {
+        window.fbq('track', metaEvent, payload);
+      }
+      if (typeof window.gtag === 'function' && gaEvent) {
+        window.gtag('event', gaEvent, payload);
+      }
+    } catch (e) {}
+  }
+
+  // Registrar clics en WhatsApp y Google Calendar en todo el sitio
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (href.includes('wa.me/')) {
+      trackRoerEvent('Contact', 'contact_whatsapp', { link_id: link.id || 'whatsapp_cta' });
+    } else if (href.includes('calendar.app.google')) {
+      trackRoerEvent('Schedule', 'schedule_visit', { link_id: link.id || 'calendar_cta' });
+    }
+  });
+
+  if (/(^|\/)gracias\.html$/i.test(window.location.pathname)) {
+    trackRoerEvent('CompleteRegistration', 'conversion_contacto_gracias', { source: 'contacto_web' });
+  }
+
   // Mobile Nav Toggle
   const mobileToggle = document.getElementById('mobileToggle');
   const navMenu = document.getElementById('navMenu');
@@ -46,6 +106,100 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Gift Modal & Floating Gift Button (inyectados automáticamente si no existen en la página)
+  const isNoGiftPage = /(^|\/)(gracias|legal)\.html$/i.test(window.location.pathname);
+
+  if (!isNoGiftPage && !document.getElementById('giftModal')) {
+    const modalWrapper = document.createElement('div');
+    modalWrapper.innerHTML = `
+      <div class="gift-modal-overlay" id="giftModal">
+        <div class="gift-modal-card">
+          <button class="gift-modal-close" id="giftModalClose" aria-label="Cerrar modal">✕</button>
+          <div id="giftFormContainer">
+            <div class="gift-modal-header">
+              <span class="chip chip-amber">🎁 Regalo Exclusivo 2026-2027</span>
+              <h3 class="gift-modal-title">Compendio General: Resumen de Todos los Temas DOM</h3>
+              <p class="gift-modal-subtitle">
+                Ingresa tus datos para acceder inmediatamente a la guía descargable gratuita con requisitos, plazos y pasos para regularizar sin multas.
+              </p>
+            </div>
+            <div class="gift-modal-features">
+              <div>✓ Síntesis práctica de Ley del Mono, Tasaciones y Deslindes.</div>
+              <div>✓ Checklist de documentos obligatorios para la DOM.</div>
+              <div>✓ Hoja de ruta en 4 pasos con Estudio ROER.</div>
+            </div>
+            <form id="giftLeadForm">
+              <input type="hidden" name="access_key" value="8c6ca19f-765e-4694-8783-618b34e9f2b8">
+              <div class="gift-form-grid">
+                <div class="gift-form-group">
+                  <label for="giftName">Nombre y Apellido *</label>
+                  <input type="text" id="giftName" name="name" class="gift-form-input" placeholder="Ej: Marcela González" required>
+                </div>
+                <div class="gift-form-group">
+                  <label for="giftEmail">Correo Electrónico *</label>
+                  <input type="email" id="giftEmail" name="email" class="gift-form-input" placeholder="Ej: marcela@gmail.com" required>
+                </div>
+                <div class="gift-form-group">
+                  <label for="giftPhone">WhatsApp (opcional)</label>
+                  <input type="tel" id="giftPhone" name="phone" class="gift-form-input" placeholder="Opcional · avisos DOM">
+                </div>
+                <div class="gift-form-group">
+                  <label for="giftComuna">Comuna del Inmueble</label>
+                  <select id="giftComuna" name="comuna" class="gift-form-select">
+                    <option value="San Bernardo">San Bernardo</option>
+                    <option value="El Bosque">El Bosque</option>
+                    <option value="Peñaflor">Peñaflor</option>
+                    <option value="Buin">Buin</option>
+                    <option value="Paine">Paine</option>
+                    <option value="Maipú">Maipú</option>
+                    <option value="Puente Alto">Puente Alto</option>
+                    <option value="La Florida">La Florida</option>
+                    <option value="Valparaíso">Valparaíso</option>
+                    <option value="Otra Comuna">Otra Comuna RM / V Región</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="gift-modal-submit-btn">
+                <span>👁️ Visualizar Guía Completa</span>
+              </button>
+              <p style="text-align: center; font-size: 0.7rem; color: var(--text-muted); margin-top: 0.55rem;">
+                🔒 100% gratis · Cero spam · Sin compromiso de contratación
+              </p>
+            </form>
+          </div>
+          <div class="gift-success-state" id="giftSuccessState">
+            <div class="gift-success-icon">🎉</div>
+            <h3 style="font-size: 1.3rem; margin-bottom: 0.45rem;">¡Listo, <span id="giftUserNameDisplay"></span>!</h3>
+            <p style="font-size: 0.84rem; color: var(--text-body); line-height: 1.5; margin-bottom: 1rem;">
+              Tu guía se abrió en una pestaña nueva y te enviamos el enlace a tu correo. Si prefieres que revisemos tu caso particular sin costo ni compromiso, puedes agendar 20 min directos:
+            </p>
+            <a href="assets/docs/guia-regularizacion-roer.html" target="_blank" class="btn-pill btn-dark" style="margin-bottom: 0.6rem; width: 100%; justify-content: center;">
+              <span>📄 Abrir Guía en Pantalla Completa</span>
+            </a>
+            <a href="https://calendar.app.google/KHPY2PfRjG3rM1SR8" id="giftCalendarBtn" target="_blank" rel="noopener noreferrer" class="btn-pill btn-dark" style="margin-bottom: 0.6rem; width: 100%; justify-content: center; background: #b4832c; border-color: #b4832c;">
+              <span>📅 Agendar Evaluación Gratuita (20 min)</span>
+            </a>
+            <a href="#" id="giftWspConfirmBtn" target="_blank" rel="noopener noreferrer" class="btn-pill btn-light" style="width: 100%; justify-content: center; border-color: #25D366; color: #15803d;">
+              <span>💬 Consultar con Arquitecto en WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modalWrapper.firstElementChild);
+  }
+
+  if (!isNoGiftPage && !document.querySelector('.floating-gift-btn')) {
+    const giftBtn = document.createElement('button');
+    giftBtn.type = 'button';
+    giftBtn.className = 'floating-gift-btn open-gift-trigger';
+    giftBtn.setAttribute('data-guide-file', 'assets/docs/guia-regularizacion-roer.html');
+    giftBtn.setAttribute('data-guide-title', 'Compendio General: Resumen de Todos los Temas DOM');
+    giftBtn.setAttribute('aria-label', 'Descargar Guía General Gratuita');
+    giftBtn.innerHTML = '<span class="floating-gift-icon">🎁</span><span>Guía Gratis</span>';
+    document.body.appendChild(giftBtn);
+  }
 
   // Gift Modal Open / Close Logic
   const giftModal = document.getElementById('giftModal');
@@ -177,6 +331,11 @@ document.addEventListener('DOMContentLoaded', () => {
         closeGiftModal();
       }
     });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && giftModal.classList.contains('open')) {
+        closeGiftModal();
+      }
+    });
   }
 
   // Handle Gift Form Submission
@@ -187,6 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const phone = document.getElementById('giftPhone').value.trim();
       const email = document.getElementById('giftEmail').value.trim();
       const comuna = document.getElementById('giftComuna').value;
+      const paginaOrigen = window.location.pathname || '/index.html';
 
       // Save lead locally
       const leadData = { 
@@ -196,11 +356,19 @@ document.addEventListener('DOMContentLoaded', () => {
         comuna, 
         guia: activeGuideTitle,
         archivo: activeGuideFile,
+        origen: paginaOrigen,
         fecha: new Date().toISOString() 
       };
       try {
         localStorage.setItem('roer_lead_guide', JSON.stringify(leadData));
       } catch (err) {}
+
+      // Medición de conversión (si Meta Pixel o GA4 están configurados)
+      trackRoerEvent('Lead', 'generate_lead', {
+        content_name: activeGuideTitle,
+        comuna: comuna,
+        source_page: paginaOrigen
+      });
 
       // Enviar notificación inmediata a Web3Forms hacia el correo de Estudio ROER
       const accessKeyInput = document.querySelector('#giftLeadForm input[name="access_key"]') || document.querySelector('#contactForm input[name="access_key"]');
@@ -218,10 +386,11 @@ document.addEventListener('DOMContentLoaded', () => {
             subject: `🎁 ¡Nuevo Prospecto: Descarga de Guía (${comuna})!`,
             from_name: 'Web Estudio ROER (Lead Guía)',
             Nombre: nombre,
-            Telefono: phone,
+            Telefono: phone || 'No ingresado (opcional)',
             Email: email,
             Comuna: comuna,
             Guia_Descargada: activeGuideTitle,
+            Pagina_Origen: paginaOrigen,
             Fecha: new Date().toLocaleString('es-CL')
           })
         }).catch(err => {
@@ -309,6 +478,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const result = await response.json();
 
         if (response.ok && result.success) {
+          trackRoerEvent('Lead', 'contact_form_submit', { source: 'contacto_html' });
           window.location.href = 'gracias.html';
         } else {
           // Si la API requiere envío nativo, enviar formulario estándar

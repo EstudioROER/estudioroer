@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/optik-theme.css?v=3.0">
+  <link rel="stylesheet" href="css/optik-theme.css?v=3.2">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="assets/images/favicon-32x32.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
@@ -44,7 +44,7 @@
           <li><a href="servicios.html" class="nav-link active" aria-current="page">Servicios</a></li>
           <li><a href="tarifas.html" class="nav-link">Tarifas y Simulador</a></li>
           <li><a href="nosotros.html" class="nav-link">Estudio</a></li>
-          <li><a href="blog.html" class="nav-link">Blog</a></li>
+          <li><a href="blog.html" class="nav-link">Blog y Guías</a></li>
           <li><a href="legal.html" class="nav-link" style="color: #b4832c; font-weight: 700;">Abogados ⚖️</a></li>
           <li><a href="contacto.html" class="nav-link">Contacto</a></li>
         </ul>
@@ -230,8 +230,8 @@
           <h2 class="section-heading">Guías Didácticas Descargables</h2>
           <p class="section-subtitle">Resúmenes prácticos que puedes abrir en línea antes de iniciar tu trámite municipal.</p>
         </div>
-        <button class="btn-pill btn-light open-gift-trigger" data-guide-file="assets/docs/guia-regularizacion-roer.html" data-guide-title="Compendio General: Resumen de Todos los Temas DOM" style="border-color: #cbd5e1;">
-          <span>📖 Visualizar Compendio Completo</span>
+        <button type="button" class="btn-pill btn-dark open-gift-trigger" data-guide-file="assets/docs/guia-regularizacion-roer.html" data-guide-title="Compendio General: Resumen de Todos los Temas DOM" style="background: #b4832c; border-color: #b4832c;">
+          <span>🎁 Descargar Guía General Completa</span>
           <span class="btn-arrow">↗</span>
         </button>
       </div>
@@ -398,6 +398,7 @@
         <div>
           <div class="footer-col-title">Guías y Noticias</div>
           <ul class="footer-col-list">
+            <li><a href="blog.html#guias-descargables" style="color: #b4832c; font-weight: 700;">🎁 Guías Descargables Gratis</a></li>
             <li><a href="ley-del-mono-2-actualizacion-senado-2026.html">Ley del Mono 2.0 (Senado 2026)</a></li>
             <li><a href="reavaluo-sii-2027-contribuciones-regularizacion.html">Reavalúo SII 2027</a></li>
             <li><a href="ley-del-mono-20898.html">Guía Ley del Mono 20.898</a></li>
@@ -463,12 +464,12 @@
               <input type="text" id="giftName" name="name" class="gift-form-input" placeholder="Ej: Marcela González" required>
             </div>
             <div class="gift-form-group">
-              <label for="giftPhone">WhatsApp / Teléfono *</label>
-              <input type="tel" id="giftPhone" name="phone" class="gift-form-input" placeholder="Ej: +56 9 1234 5678" required>
-            </div>
-            <div class="gift-form-group">
               <label for="giftEmail">Correo Electrónico *</label>
               <input type="email" id="giftEmail" name="email" class="gift-form-input" placeholder="Ej: marcela@gmail.com" required>
+            </div>
+            <div class="gift-form-group">
+              <label for="giftPhone">WhatsApp (opcional)</label>
+              <input type="tel" id="giftPhone" name="phone" class="gift-form-input" placeholder="Opcional · avisos DOM">
             </div>
             <div class="gift-form-group">
               <label for="giftComuna">Comuna del Inmueble</label>
@@ -490,25 +491,32 @@
           <button type="submit" class="gift-modal-submit-btn">
             <span>👁️ Visualizar Guía Completa</span>
           </button>
+          <p style="text-align: center; font-size: 0.7rem; color: var(--text-muted); margin-top: 0.55rem;">
+            🔒 100% gratis · Cero spam · Sin compromiso de contratación
+          </p>
         </form>
       </div>
 
       <div class="gift-success-state" id="giftSuccessState">
         <div class="gift-success-icon">🎉</div>
-        <h3 style="font-size: 1.4rem; margin-bottom: 0.5rem;">¡Listo, <span id="giftUserNameDisplay"></span>!</h3>
-        <p style="font-size: 0.88rem; color: var(--text-body); line-height: 1.5; margin-bottom: 1.25rem;">
-          Tu guía se ha abierto en una nueva pestaña interactiva. Si tu navegador bloqueó la ventana emergente, pulsa en el botón:
+        <h3 style="font-size: 1.3rem; margin-bottom: 0.45rem;">¡Listo, <span id="giftUserNameDisplay"></span>!</h3>
+        <p style="font-size: 0.84rem; color: var(--text-body); line-height: 1.5; margin-bottom: 1rem;">
+          Tu guía se abrió en una pestaña nueva y te enviamos el enlace a tu correo. Si prefieres que revisemos tu caso particular sin costo ni compromiso, puedes agendar 20 min directos:
         </p>
-        <a href="assets/docs/guia-regularizacion-roer.html" target="_blank" class="btn-pill btn-dark" style="margin-bottom: 0.75rem; width: 100%;">
-          <span>Visualizar Guía en Pantalla Completa 📄</span>
+        <a href="assets/docs/guia-regularizacion-roer.html" target="_blank" class="btn-pill btn-dark" style="margin-bottom: 0.6rem; width: 100%; justify-content: center;">
+          <span>📄 Abrir Guía en Pantalla Completa</span>
         </a>
-        <a href="#" id="giftWspConfirmBtn" target="_blank" class="btn-pill btn-light" style="width: 100%; border-color: #25D366; color: #15803d;">
+        <a href="https://calendar.app.google/KHPY2PfRjG3rM1SR8" id="giftCalendarBtn" target="_blank" rel="noopener noreferrer" class="btn-pill btn-dark" style="margin-bottom: 0.6rem; width: 100%; justify-content: center; background: #b4832c; border-color: #b4832c;">
+          <span>📅 Agendar Evaluación Gratuita (20 min)</span>
+        </a>
+        <a href="#" id="giftWspConfirmBtn" target="_blank" rel="noopener noreferrer" class="btn-pill btn-light" style="width: 100%; justify-content: center; border-color: #25D366; color: #15803d;">
           <span>💬 Consultar con Arquitecto en WhatsApp</span>
         </a>
       </div>
     </div>
   </div>
 
-  <script src="js/main.js?v=3.0"></script>
+  <script src="js/tracking-config.js?v=3.2"></script>
+  <script src="js/main.js?v=3.2"></script>
 </body>
 </html>
