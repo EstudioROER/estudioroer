@@ -21,7 +21,7 @@
   <meta property="og:image" content="https://www.estudioroer.com/assets/images/hero_architectural_house.jpg">
   <meta property="og:locale" content="es_CL">
 
-  <!-- Schema.org JSON-LD Structured Data -->
+  <!-- Schema.org JSON-LD Structured Data (SEO + GEO) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -92,6 +92,76 @@
             }
           ]
         }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.estudioroer.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cómo puedo regularizar una ampliación o vivienda sin permiso en Chile?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En Chile puedes regularizar una construcción existente a través de la Ley del Mono (Ley 20.898) o mediante un permiso de edificación y recepción final tradicional ante la Dirección de Obras Municipales (DOM) de tu comuna. En Estudio ROER realizamos primero una visita técnica en terreno para revisar tu propiedad y el Certificado de Informaciones Previas (CIP), definiendo la vía más rápida y conveniente para tu caso."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Puedo vender mi casa con crédito hipotecario si tiene ampliaciones sin regularizar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En la mayoría de los casos, los bancos exigen que toda la superficie construida cuente con Recepción Final en la municipalidad para aprobar un crédito hipotecario y una tasación completa. Regularizar antes de vender evita que se caiga el negocio y aumenta el valor comercial de tu propiedad."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué incluye el servicio de regularización en Estudio ROER?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nuestro servicio incluye el levantamiento técnico en terreno con medición láser y planos CAD firmados por arquitectos colegiados, armado del expediente municipal, tramitación completa ante la DOM y obtención de la Recepción Final. Además, contamos con apoyo de abogados inmobiliarios cuando existen problemas de títulos o cesión de derechos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuánto cuesta regularizar una casa o ampliación?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El valor depende de los metros cuadrados, la comuna y el tipo de trámite municipal que corresponda. En estudioroer.com puedes usar nuestro Simulador de Presupuesto en UF para obtener una referencia rápida, y luego certificamos y congelamos el precio definitivo tras la visita técnica en terreno."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿En qué comunas trabaja Estudio ROER?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Atendemos proyectos residenciales en la Región Metropolitana (San Bernardo, Maipú, Puente Alto, La Florida, Buin, Paine, Peñaflor, El Bosque y comunas cercanas) y en la Región de Valparaíso (Valparaíso, Viña del Mar y alrededores)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuál es la diferencia entre regularizar por Ley del Mono y hacer un permiso tradicional?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La Ley del Mono (Ley 20.898) es un trámite simplificado y simultáneo (permiso y recepción final juntos) para viviendas de hasta 140 m² o sociales que cumplan los requisitos de avalúo y antigüedad. Si tu propiedad no califica, se tramita un permiso de edificación y recepción final tradicional conforme a la OGUC."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuánto demora un trámite de regularización en la DOM?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El plazo promedio de gestión técnica y tramitación va de 4 a 8 semanas según la municipalidad y la complejidad del expediente, con seguimiento continuo del estado de tu carpeta."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué es el Certificado de Informaciones Previas (CIP) y por qué importa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El CIP es el documento municipal que indica qué permite el Plan Regulador en tu terreno (altura máxima, adosamientos, distanciamientos y uso de suelo). Revisarlo al inicio evita gastar tiempo y dinero en proyectos que la normativa comunal no autoriza."
+            }
+          }
+        ]
       }
     ]
   }
@@ -106,6 +176,39 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="assets/images/favicon-32x32.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+  <style>
+    /* Estilos propios para la sección FAQ (SEO + GEO) */
+    .section-home-faq {
+      padding: 4.5rem 0;
+    }
+    .roer-faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .roer-faq-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+    }
+    .roer-faq-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 0.65rem 0;
+      line-height: 1.35;
+      color: var(--text-dark, #0f172a);
+    }
+    .roer-faq-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text-muted, #475569);
+    }
+  </style>
 </head>
 <body>
 
@@ -551,6 +654,67 @@
         <div class="dark-stats-image-wrap">
           <img src="assets/images/blueprint_laser_plan.jpg" alt="Estudio ROER Arquitectos" loading="lazy">
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       5.5 PREGUNTAS FRECUENTES (SEO + GEO)
+       ========================================================================== -->
+  <section class="section-home-faq" id="preguntas-frecuentes">
+    <div class="container">
+      <div class="section-head" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <span class="chip chip-blue" style="margin-bottom: 0.5rem;">❓ Dudas Comunes DOM &amp; Ley del Mono</span>
+          <h2 class="section-heading">Preguntas Frecuentes sobre Regularización</h2>
+          <p class="section-subtitle">Respuestas directas sobre trámites municipales, créditos hipotecarios, plazos y presupuestos en Chile.</p>
+        </div>
+        <a href="tarifas.html#simulador" class="see-all-link">
+          <span>Simular presupuesto en UF</span>
+          <span class="btn-arrow">→</span>
+        </a>
+      </div>
+
+      <div class="roer-faq-grid">
+        <article class="roer-faq-card">
+          <h3>¿Cómo puedo regularizar una ampliación o vivienda sin permiso en Chile?</h3>
+          <p>Puedes regularizar una construcción existente a través de la Ley del Mono (Ley 20.898) o mediante un permiso de edificación y recepción final tradicional ante la DOM de tu comuna. En Estudio ROER realizamos primero una visita técnica en terreno para revisar tu propiedad y el CIP, definiendo la vía más rápida y conveniente.</p>
+        </article>
+
+        <article class="roer-faq-card">
+          <h3>¿Puedo vender mi casa con crédito hipotecario si tiene ampliaciones sin regularizar?</h3>
+          <p>En la mayoría de los casos, los bancos exigen que toda la superficie construida cuente con Recepción Final en la municipalidad para aprobar un crédito hipotecario y una tasación completa. Regularizar antes de vender evita que se caiga el negocio y aumenta el valor comercial de tu propiedad.</p>
+        </article>
+
+        <article class="roer-faq-card">
+          <h3>¿Qué incluye el servicio de regularización en Estudio ROER?</h3>
+          <p>Incluye el levantamiento técnico en terreno con medición láser y planos CAD firmados por arquitectos colegiados, armado del expediente municipal, tramitación completa ante la DOM y obtención de la Recepción Final. Además, contamos con apoyo de abogados inmobiliarios cuando existen problemas de títulos o cesión de derechos.</p>
+        </article>
+
+        <article class="roer-faq-card">
+          <h3>¿Cuánto cuesta regularizar una casa o ampliación?</h3>
+          <p>El valor depende de los metros cuadrados, la comuna y el tipo de trámite municipal que corresponda. En estudioroer.com puedes usar nuestro Simulador de Presupuesto en UF para obtener una referencia rápida, y luego certificamos y congelamos el precio definitivo tras la visita técnica en terreno.</p>
+        </article>
+
+        <article class="roer-faq-card">
+          <h3>¿En qué comunas trabaja Estudio ROER?</h3>
+          <p>Atendemos proyectos residenciales en la Región Metropolitana (San Bernardo, Maipú, Puente Alto, La Florida, Buin, Paine, Peñaflor, El Bosque y comunas cercanas) y en la Región de Valparaíso (Valparaíso, Viña del Mar y alrededores).</p>
+        </article>
+
+        <article class="roer-faq-card">
+          <h3>¿Cuál es la diferencia entre regularizar por Ley del Mono y hacer un permiso tradicional?</h3>
+          <p>La Ley del Mono (Ley 20.898) es un trámite simplificado y simultáneo (permiso y recepción final juntos) para viviendas de hasta 140 m² o sociales que cumplan los requisitos de avalúo y antigüedad. Si tu propiedad no califica, se tramita un permiso de edificación y recepción final tradicional conforme a la OGUC.</p>
+        </article>
+
+        <article class="roer-faq-card">
+          <h3>¿Cuánto demora un trámite de regularización en la DOM?</h3>
+          <p>El plazo promedio de gestión técnica y tramitación va de 4 a 8 semanas según la municipalidad y la complejidad del expediente, con seguimiento continuo del estado de tu carpeta.</p>
+        </article>
+
+        <article class="roer-faq-card">
+          <h3>¿Qué es el Certificado de Informaciones Previas (CIP) y por qué importa?</h3>
+          <p>El CIP es el documento municipal que indica qué permite el Plan Regulador en tu terreno (altura máxima, adosamientos, distanciamientos y uso de suelo). Revisarlo al inicio evita gastar tiempo y dinero en proyectos que la normativa comunal no autoriza.</p>
+        </article>
       </div>
     </div>
   </section>
